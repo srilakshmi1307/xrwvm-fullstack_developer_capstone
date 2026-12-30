@@ -1,3 +1,4 @@
+import requests
 from django.contrib.auth.models import User
 from django.contrib.auth import logout
 from django.http import JsonResponse
@@ -74,3 +75,42 @@ def get_cars(request):
             "CarMake": car_model.car_make.name,
         })
     return JsonResponse({"CarModels": cars})
+
+def get_dealer(request, id):
+    url = f"http://api:3030/fetchDealer/{id}"
+    response = requests.get(url)
+    dealer = response.json()
+
+    return JsonResponse({
+        "status": 200,
+        "dealer": dealer
+    })
+
+
+@csrf_exempt
+def add_review(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+
+        response = requests.post(
+            "http://api:3030/insert_review",
+            json=data
+        )
+
+        if response.status_code == 200:
+            return JsonResponse({"status": 200})
+
+        return JsonResponse({"status": 500})
+
+    return JsonResponse({"error": "POST method required"}, status=405)
+
+
+
+def get_reviews(request, id):
+    url = f"http://api:3030/fetchReviews/dealer/{id}"
+    response = requests.get(url)
+
+    return JsonResponse({
+        "status": 200,
+        "reviews": response.json()
+    })
