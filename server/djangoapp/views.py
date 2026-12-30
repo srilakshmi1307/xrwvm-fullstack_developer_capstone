@@ -76,6 +76,7 @@ def get_cars(request):
         })
     return JsonResponse({"CarModels": cars})
 
+
 def get_dealer(request, id):
     url = f"http://api:3030/fetchDealer/{id}"
     response = requests.get(url)
@@ -105,7 +106,6 @@ def add_review(request):
     return JsonResponse({"error": "POST method required"}, status=405)
 
 
-
 def get_reviews(request, id):
     url = f"http://api:3030/fetchReviews/dealer/{id}"
     response = requests.get(url)
@@ -113,4 +113,20 @@ def get_reviews(request, id):
     return JsonResponse({
         "status": 200,
         "reviews": response.json()
+    })
+
+
+def get_dealers(request):
+    response = requests.get("http://api:3030/fetchDealers")
+    return JsonResponse({
+        "status": 200,
+        "dealers": response.json()
+    })
+
+
+def get_dealers_by_state(request, state):
+    response = requests.get(f"http://api:3030/fetchDealers/{state}")
+    return JsonResponse({
+        "status": 200,
+        "dealers": response.json()
     })
